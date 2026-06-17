@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>智能天气播报 Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="weather-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Eino Weather Agent</p>
+            <h1>智能天气播报</h1>
+          </div>
+          <button id="locateBtn" class="icon-btn" title="使用当前位置">⌖</button>
+        </div>
+
+        <form id="cityForm" class="search-row">
+          <input id="cityInput" name="city" placeholder="输入城市，例如北京、上海、深圳" autocomplete="off" />
+          <button type="submit">查询</button>
+        </form>
+
+        <div id="weatherCard" class="weather-card loading">
+          <div class="condition">等待定位</div>
+          <div class="temp">--°</div>
+          <div class="location">输入城市或授权定位</div>
+          <div class="metrics">
+            <span>体感 --°</span>
+            <span>湿度 --%</span>
+            <span>风速 -- km/h</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat-panel">
+        <div class="chat-head">
+          <div>
+            <p class="eyebrow">DeepSeek</p>
+            <h2 id="modelName">deepseek-v4-flash</h2>
+          </div>
+          <button id="resetBtn" class="text-btn">重置会话</button>
+        </div>
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="chat-form">
+          <textarea id="messageInput" rows="2" placeholder="问天气、穿衣、通勤建议，或让 Agent 播报当前天气"></textarea>
+          <button type="submit">发送</button>
+        </form>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
